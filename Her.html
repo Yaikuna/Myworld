@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SURPRISEEE❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Baloo 2', cursive;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container { padding: 40px 20px; }
+
+h1 { font-size: 3em; }
+
+button {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4e80;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+button:hover { transform: scale(1.1); }
+
+.hidden { display: none; }
+
+/* 💖 POLAROID STYLE */
+.gallery {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.polaroid {
+  background: white;
+  padding: 15px 15px 50px 15px;
+  width: 220px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  border-radius: 5px;
+  transform: rotate(-3deg);
+  transition: 0.3s;
+}
+
+.polaroid:nth-child(2) {
+  transform: rotate(3deg);
+}
+
+.polaroid:nth-child(3) {
+  transform: rotate(-5deg);
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.caption {
+  color: #ff4e80;
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+
+.letter {
+  background: white;
+  color: #ff4e80;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 600px;
+  margin: 30px auto;
+  text-align: left;
+  line-height: 1.8;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  white-space: pre-wrap;
+  min-height: 200px;
+}
+
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: floatDown linear forwards;
+}
+
+@keyframes floatDown {
+  0% { transform: translateY(-10px) translateX(0); opacity: 1; }
+  100% { transform: translateY(100vh) translateX(100px); opacity: 0; }
+}
+
+.firework {
+  position: fixed;
+  font-size: 30px;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+.confetti {
+  position: fixed;
+  font-size: 18px;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-10px); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen" class="container">
+  <h1>🎂 Happy Birthday Aabha 🎂</h1>
+  <p>Enter your nickname to unlock your surprise 💕</p>
+  <input type="text" id="password" placeholder="If i am toto You are:..... ?">
+  <br><br>
+  <button onclick="unlock()">Unlock 💌</button>
+</div>
+
+<div id="mainContent" class="hidden container">
+
+  <h1>Happy Birthday My Love 💖</h1>
+
+  <h2>Our Story So Far ⏳</h2>
+  <p id="ageTimer"></p>
+
+  <h2>Our Memories 📸</h2>
+  <div class="gallery">
+
+    <!-- 🔥 USE .jpeg FILES -->
+    <div class="polaroid">
+      <img src="pic1.jpeg">
+      <div class="caption">My favorite Moment of Us  💕</div>
+    </div>
+
+    <div class="polaroid">
+      <img src="pic2.jpeg">
+      <div class="caption">Our first Adventure together 😭</div>
+    </div>
+
+    <div class="polaroid">
+      <img src="pic3.jpeg">
+      <div class="caption">My favorite smile ❤️</div>
+    </div>
+
+  </div>
+
+  <h2>A Letter To You 💌</h2>
+  <div class="letter" id="typedLetter"></div>
+
+  <button onclick="showProposal()">Final Surprise 💖</button>
+
+  <div id="proposal" class="hidden">
+    <h2>Will you stay with me forever? 💍❤️</h2>
+    <button onclick="yesResponse()">Yes ❤️</button>
+    <button onclick="yesResponse()">Of course yes 😌</button>
+  </div>
+
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function unlock() {
+  var input = document.getElementById("password").value.toLowerCase();
+  if (input === "cutu" || input === "sweetu" || input === "tato" || input === "aabha") {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("bgMusic").play();
+    launchFireworks();
+    launchConfetti();
+    startTyping();
+  } else {
+    alert("Wrong nickname birthday girl 😌");
+  }
+}
+
+var anniversaryDate = new Date("2026-01-31");
+var birthDate = new Date("2006-03-04"); // CHANGE YEAR
+
+setInterval(function() {
+  var now = new Date();
+  var loveDays = Math.floor((now - anniversaryDate) / (1000*60*60*24));
+  var birthDays = Math.floor((now - birthDate) / (1000*60*60*24));
+
+  document.getElementById("ageTimer").innerHTML =
+    "💖 " + loveDays + " days of loving you<br><br>" +
+    "🎂 " + birthDays + " days of you being pure magic";
+}, 1000);
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random()*3+3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+function launchFireworks() {
+  for (let i=0;i<25;i++){
+    let fw=document.createElement("div");
+    fw.classList.add("firework");
+    fw.innerHTML="🎆";
+    fw.style.left=Math.random()*100+"vw";
+    fw.style.top=Math.random()*100+"vh";
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1000);
+  }
+}
+
+function launchConfetti(){
+  for(let i=0;i<40;i++){
+    let c=document.createElement("div");
+    c.classList.add("confetti");
+    c.innerHTML="🎉";
+    c.style.left=Math.random()*100+"vw";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+const letterText = `My dearest Aabha,
+
+On March 4, the world was gifted with someone truly special.
+And on January 31, I was gifted with you.
+
+Loving you has been the most beautiful part of my life.
+You make ordinary days magical.
+You make my worries smaller and my happiness bigger.
+
+I admire your heart, your kindness, your strength.
+I don’t just love you — I am proud of you.
+
+Thank you for choosing me.
+Thank you for staying.
+Thank you for being you.
+
+Forever yours,
+Yuvi
+❤️`;
+
+let index = 0;
+function startTyping(){
+  const target = document.getElementById("typedLetter");
+  function type(){
+    if(index < letterText.length){
+      target.innerHTML += letterText.charAt(index);
+      index++;
+      setTimeout(type, 35);
+    }
+  }
+  type();
+}
+
+function showProposal(){
+  document.getElementById("proposal").style.display="block";
+}
+
+function yesResponse(){
+  alert("YOUR HONOR SHE SAID YESSSS 😭💍❤️");
+  launchFireworks();
+}
+
+</script>
+
+</body>
+</html>
